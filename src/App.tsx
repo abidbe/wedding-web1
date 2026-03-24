@@ -1,121 +1,66 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import CoverSection from './components/CoverSection';
+import CoupleSection from './components/CoupleSection';
+import CountdownSection from './components/CountdownSection';
+import EventSection from './components/EventSection';
+import LoveStorySection from './components/LoveStorySection';
+import GallerySection from './components/GallerySection';
+import RsvpSection from './components/RsvpSection';
+import GiftSection from './components/GiftSection';
+import WishesSection from './components/WishesSection';
+import FooterSection from './components/FooterSection';
+import MusicToggle from './components/MusicToggle';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [coverVisible, setCoverVisible] = useState(true);
+  const [coverFading, setCoverFading] = useState(false);
+  const [contentVisible, setContentVisible] = useState(false);
+
+  const handleOpen = () => {
+    // Phase 1: fade out cover
+    setCoverFading(true);
+
+    // Phase 2: after cover fades, remove it and fade in content
+    setTimeout(() => {
+      setCoverVisible(false);
+      setContentVisible(true);
+      window.scrollTo({ top: 0 });
+    }, 800);
+  };
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+      {/* Cover overlay */}
+      {coverVisible && (
+        <div
+          className={`transition-opacity duration-700 ease-out ${
+            coverFading ? 'opacity-0' : 'opacity-100'
+          }`}
         >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <CoverSection onOpen={handleOpen} />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      {/* Main invitation content — only mounted after cover is gone */}
+      {!coverVisible && (
+        <div
+          className={`transition-opacity duration-1000 ease-out ${
+            contentVisible ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <CoupleSection />
+          <CountdownSection />
+          <EventSection />
+          <LoveStorySection />
+          <GallerySection />
+          <RsvpSection />
+          <GiftSection />
+          <WishesSection />
+          <FooterSection />
+
+          {contentVisible && <MusicToggle />}
+        </div>
+      )}
     </>
-  )
+  );
 }
-
-export default App
